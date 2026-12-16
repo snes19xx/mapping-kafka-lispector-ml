@@ -34,6 +34,16 @@
   .opening .dek { font-family: var(--june-font-body); font-style: normal; font-size: 1.3rem; line-height: 1.42; margin-bottom: 1.2em; }
   .opening .byline { font-size: 0.95rem; color: var(--muted); }
 
+  /* scroll cue at the foot of the title screen; a hand-drawn arrow that bobs, gone once the reader moves on */
+  .opening { position: relative; }
+  .scroll-cue { position: absolute; left: 0; bottom: 2.2rem; display: flex; align-items: center; gap: 0.5em; margin: 0;
+    font-style: italic; font-size: 0.95rem; color: var(--muted); pointer-events: none; transition: opacity 0.4s; }
+  .scroll-cue svg { width: 1.3em; height: 2.1em; overflow: visible; animation: cue-bob 1.8s ease-in-out infinite; }
+  .opening:not(.is-active) .scroll-cue { opacity: 0; }
+  .june-caption .scroll-cue { display: none; }
+  @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(0.35em); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+
   .hover-layer { position: absolute; pointer-events: none; }
   .hover-card, .x-card { position: absolute; z-index: 5; max-width: 19rem; pointer-events: none; opacity: 0; transition: opacity 0.12s;
     background: var(--paper); border: 1px solid var(--rule); padding: 0.6em 0.8em; font-size: 0.9rem; line-height: 1.4; box-shadow: 0 4px 18px rgb(0 0 0 / 0.14); }
@@ -148,7 +158,8 @@
   <div class="june-stage"><canvas></canvas></div>
   <div class="june-steps" id="steps" data-web-snapshot><section class="june-step opening" data-frame="0"><h1>Mapping Kafka and Lispector</h1>
 <p class="dek"><span class="k">Kafka</span> died in 1924, when Clarice <span class="l">Lispector</span> was three. Critics have paired them ever since: the beetle and the cockroach, the locked door and the white wardrobe. This is a star map of 5,324 of their paragraphs, arranged by what each paragraph is about, to show where the two writers’ concerns overlap and where they diverge.</p>
-<p class="byline">Ten books in English translation, one star for every paragraph</p></section><section class="june-step " data-frame="40"><p class="june-label">I. The shelf</p><h2>Ten books, 5,324 paragraphs</h2>
+<p class="byline">Ten books in English translation, one star for every paragraph</p>
+<p class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 2c-.5 6 .6 12.5-.1 19.5"/><path d="M4.5 16.8c2 2.4 3.6 4.4 5.6 7 1.7-2.7 3.4-4.8 5.6-7.4"/></svg>Scroll to begin</p></section><section class="june-step " data-frame="40"><p class="june-label">I. The shelf</p><h2>Ten books, 5,324 paragraphs</h2>
 <p>Every star is one paragraph, in reading order: five books by <span class="k">Kafka</span> (2,309 paragraphs) above five by <span class="l">Lispector</span> (3,015). The brighter a star, the closer the other writer comes to it somewhere in their work.</p></section><section class="june-step " data-frame="118"><p class="june-label">I. The shelf</p><h2>Every paragraph leaves its shelf</h2>
 <p>Each star now flies from its place in its book to its place on a map of meaning. The tails trace the journey. On the shelf a paragraph is placed by where it falls in its book; on the map it is placed only by what it says, so paragraphs on similar subjects end up side by side.</p></section><section class="june-step " data-frame="170"><p class="june-label">II. A first reading</p><h2>Read for their words, they part into two star clusters</h2>
 <p>Placed by what a language model makes of their wording, the paragraphs sort themselves by writer. A classifier can tell who wrote an unseen paragraph 93% of the time. What this map shows is two voices, two source languages and a dozen translators.</p></section><section class="june-step " data-frame="262"><p class="june-label">III. Erasing the voice</p><h2>Read for their thought, the star clusters break up</h2>
